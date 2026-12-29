@@ -161,7 +161,10 @@ async function detect(products) {
   const record = store.readJson(RECORD_FILE, {});
   for (const p of products) {
     const r = res[p.id];
-    if (r && r.installed && !r.version && record[p.id]) r.version = record[p.id];
+    if (!r || !r.installed || !record[p.id]) continue;
+    // Sin versión legible, o producto marcado en el catálogo con preferHubRecord
+    // (su instalador declara una numeración distinta a la de sus Releases).
+    if (!r.version || p.preferHubRecord) r.version = record[p.id];
   }
   return res;
 }

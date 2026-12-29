@@ -1,5 +1,11 @@
 # Historial de cambios · Peace Audio Hub
 
+## 1.0.1 · pendiente de compilar (Windows)
+
+### Corregido
+- UnityLink Studio aparecía siempre con «Actualización disponible» aunque estuviera al día: su app declara la versión 1.0.0 mientras sus Releases usan la etiqueta de UnityLink (v1.1.x). Ahora el hub usa la versión que registró al instalarlo.
+- Mientras un producto se descargaba, desaparecía de «Actualizaciones» y los contadores mostraban «todo al día» e instalados de menos. Ahora sigue en la lista con su barra de progreso y los contadores no cambian.
+
 ## 1.0.0 · 29/12/2026 · compilada para Windows
 
 Primera versión.

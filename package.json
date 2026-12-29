@@ -1,7 +1,7 @@
 {
   "name": "peace-audio-hub",
   "productName": "Peace Audio Hub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Peace Audio Hub · Centro de gestión del software de Peace Audio Labs",
   "author": "Peace Audio Labs · Designed by Nacho Peace",
   "license": "UNLICENSED",
@@ -28,11 +28,32 @@
     "appId": "com.peaceaudiolabs.hub",
     "productName": "Peace Audio Hub",
     "copyright": "© Peace Audio Labs",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["src/**/*", "assets/**/*", "catalog.json", "package.json"],
-    "publish": [{ "provider": "github", "owner": "nachopeace77", "repo": "peace-audio-hub" }],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "catalog.json",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "nachopeace77",
+        "repo": "peace-audio-hub"
+      }
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.ico",
       "artifactName": "PeaceAudioHub-Windows-Setup.${ext}"
     },
@@ -49,7 +70,14 @@
       "uninstallerIcon": "build/icon.ico"
     },
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
       "icon": "build/icon.png",
       "category": "public.app-category.music",
       "artifactName": "PeaceAudioHub-macOS.${ext}"

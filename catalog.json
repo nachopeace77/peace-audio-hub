@@ -131,7 +131,9 @@
       "assets": {
         "win": "^UnityLink-Studio-Windows-Setup\\.exe$",
         "mac": "^UnityLink-Studio-macOS\\.dmg$"
-      }
+      },
+      "preferHubRecord": true,
+      "note": "La app de escritorio declara la versión 1.0.0 aunque se publique con la etiqueta de UnityLink (v1.1.x). El hub usa la versión que registró al instalarla."
     }
   ]
 }

@@ -83,9 +83,18 @@ function toast(text, err) {
 }
 
 // Estado de cada producto
-function status(p) {
+function isBusy(p) {
   const prog = state.progress[p.id];
-  if (prog && (prog.phase === 'download' || prog.phase === 'install')) return 'busy';
+  return !!(prog && (prog.phase === 'download' || prog.phase === 'install'));
+}
+
+function status(p) {
+  if (isBusy(p)) return 'busy';
+  return baseStatus(p);
+}
+
+// Estado sin contar una descarga en curso (para listas y contadores).
+function baseStatus(p) {
   if (!p.latest) return p.local && p.local.installed ? 'installed' : 'unavailable';
   if (!p.local || !p.local.installed) return 'get';
   if (p.local.version && cmpVersion(p.latest.version, p.local.version) > 0) return 'update';
@@ -209,8 +218,8 @@ const VIEWS = {
 
 function renderAll() {
   const list = products();
-  const updates = list.filter((p) => status(p) === 'update');
-  const installed = list.filter((p) => ['installed', 'update'].includes(status(p)));
+  const updates = list.filter((p) => baseStatus(p) === 'update');
+  const installed = list.filter((p) => ['installed', 'update'].includes(baseStatus(p)));
   const active = Object.values(state.progress).filter((x) => x.phase === 'download' || x.phase === 'install');
 
   const bu = $('#badge-updates');
