@@ -32,6 +32,14 @@ La compilación **solo se ejecuta a mano**, por orden expresa: *Actions → Buil
 
 Con *Publicar como Release* = `true`, se crea la Release `vX.Y.Z` (versión de `package.json`) con el instalador y el archivo de autoactualización.
 
+## Compilación para Mac (Mac mini, sin GitHub Actions)
+
+1. Copia `scripts/compilar-peace-audio-hub-mac.sh` a la carpeta Descargas de la Mac.
+2. En la Terminal: `cd ~/Downloads && bash compilar-peace-audio-hub-mac.sh`
+3. El script compila la app universal (Apple Silicon + Intel), la firma ad-hoc, crea `PeaceAudioHub-macOS.dmg` y, solo si escribes `SI`, la sube a la Release de la versión actual con `gh release upload`.
+
+Requisitos: Node.js LTS (nodejs.org), Command Line Tools (`xcode-select --install`) y GitHub CLI con sesión iniciada (`gh auth login`).
+
 ## Estructura
 
 ```

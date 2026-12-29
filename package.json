@@ -77,11 +77,23 @@
           "arch": [
             "universal"
           ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
         }
       ],
       "icon": "build/icon.png",
       "category": "public.app-category.music",
-      "artifactName": "PeaceAudioHub-macOS.${ext}"
+      "artifactName": "PeaceAudioHub-macOS.${ext}",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "Peace Audio Hub",
+      "artifactName": "PeaceAudioHub-macOS.dmg"
     }
   }
 }
