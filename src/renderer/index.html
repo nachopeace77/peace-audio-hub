@@ -92,7 +92,11 @@
       <button class="btn-gold btn-sm" id="btn-selfupdate" hidden>REINICIAR Y ACTUALIZAR</button>
     </div>
     <div class="status">
-      <div class="status-row"><span class="dot" id="status-dot"></span><span class="lbl" id="status-label">SINCRONIZANDO…</span></div>
+      <div class="status-row"><span class="dot" id="status-dot"></span><span class="lbl" id="status-label">BUSCANDO…</span>
+        <button class="sync-btn" id="btn-sync" aria-label="Buscar actualizaciones ahora" title="Buscar actualizaciones ahora">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+      </div>
       <div class="muted small" id="status-text"></div>
     </div>
   </nav>
@@ -125,14 +129,7 @@
     <div id="view-prefs" class="view" hidden>
       <div class="panel">
         <div class="pref-row">
-          <div><div class="pref-title">Frecuencia de comprobación</div><div class="muted small">Mientras el hub permanece abierto.</div></div>
-          <label for="pref-every" class="sr-only">Frecuencia</label>
-          <select id="pref-every">
-            <option value="15">Cada 15 minutos</option>
-            <option value="30">Cada 30 minutos</option>
-            <option value="60">Cada hora</option>
-            <option value="240">Cada 4 horas</option>
-          </select>
+          <div><div class="pref-title">Búsqueda de actualizaciones</div><div class="muted small">El hub busca versiones nuevas cada vez que se abre. También puede buscarlas en cualquier momento con el botón de actualización junto al estado del sistema.</div></div>
         </div>
         <div class="pref-row">
           <div><div class="pref-title">Carpeta de descargas</div><div class="muted small">Instaladores descargados por el hub.</div></div>

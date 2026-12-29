@@ -14,6 +14,10 @@ Primera versión.
 - Autoactualización del hub desde las Releases de este repositorio.
 - Compilación manual (workflow_dispatch) para Windows y macOS.
 
+### Cambiado
+- Las actualizaciones se buscan solo al abrir el hub (ya no cada cierto tiempo) y con el nuevo botón de actualización manual junto al estado del sistema.
+- Al abrir el hub aparece un aviso por cada versión nueva disponible.
+
 ### Corregido
 - Logo de Peace Monitor: el oficial, sin fondo, en una sola línea («PEACE MONITOR») y con «MONITOR» en el mismo dorado de la marca.
 - El aviso de actualización quedaba pegado a las tarjetas de la biblioteca: ahora hay separación entre ambos.

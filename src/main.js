@@ -12,7 +12,7 @@ const installer = require('./installer');
 const store = require('./store');
 
 const PREFS_FILE = 'prefs.json';
-const DEFAULT_PREFS = { checkEveryMinutes: 30 };
+const DEFAULT_PREFS = {};
 
 let win = null;
 const busy = new Set(); // productos en descarga/instalación
@@ -126,7 +126,6 @@ ipcMain.handle('hub:openDownloads', () => shell.openPath(installer.downloadsDir(
 ipcMain.handle('hub:getPrefs', () => ({ ...DEFAULT_PREFS, ...store.readJson(PREFS_FILE, {}) }));
 ipcMain.handle('hub:setPrefs', (_e, prefs) => {
   const next = { ...DEFAULT_PREFS, ...store.readJson(PREFS_FILE, {}), ...prefs };
-  next.checkEveryMinutes = Math.min(240, Math.max(10, Number(next.checkEveryMinutes) || 30));
   store.writeJson(PREFS_FILE, next);
   return next;
 });

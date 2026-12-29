@@ -12,7 +12,7 @@ const state = {
   query: '',
   progress: {}, // id -> { phase, received, total, error }
   prefs: null,
-  timer: null,
+  notified: false,
   loading: false,
 };
 
@@ -153,17 +153,9 @@ async function startApp() {
   $('#screen-login').hidden = true;
   $('#screen-app').hidden = false;
   state.prefs = await window.hub.getPrefs();
-  $('#pref-every').value = String(state.prefs.checkEveryMinutes);
   $('#pref-version').textContent = `Versión ${state.info.version} · ${state.info.osLabel}`;
   renderAll();
   await refresh(true);
-  schedule();
-}
-
-function schedule() {
-  clearInterval(state.timer);
-  const min = (state.prefs && state.prefs.checkEveryMinutes) || 30;
-  state.timer = setInterval(() => refresh(false), min * 60000);
 }
 
 async function refresh(initial) {
@@ -174,6 +166,7 @@ async function refresh(initial) {
     const data = await window.hub.refresh();
     if (data && data.error === 'unauthorized') { initLogin(); return; }
     state.data = data;
+    if (initial && !state.notified) notifyUpdates();
     setStatus(data.errors && data.errors.length ? 'partial' : 'ok');
   } catch (e) {
     setStatus('error');
@@ -183,18 +176,26 @@ async function refresh(initial) {
   }
 }
 
+// Al abrir el hub: aviso de cada versión nueva disponible (como en los plugins).
+function notifyUpdates() {
+  state.notified = true;
+  const ups = products().filter((p) => status(p) === 'update');
+  for (const p of ups) toast(`Nueva versión disponible: ${p.name} ${p.latest.version}. Tienes la ${p.local.version}.`);
+}
+
 function setStatus(kind) {
+  $('#btn-sync').classList.toggle('spinning', kind === 'busy');
   const dot = $('#status-dot');
   dot.className = 'dot' + (kind === 'busy' ? ' busy' : kind === 'error' || kind === 'partial' ? ' warn' : '');
   const label = {
-    busy: 'SINCRONIZANDO…',
-    ok: 'SISTEMA SINCRONIZADO',
-    partial: 'SINCRONIZACIÓN PARCIAL',
+    busy: 'BUSCANDO…',
+    ok: 'SINCRONIZADO',
+    partial: 'SINCRONÍA PARCIAL',
     error: 'SIN CONEXIÓN',
   }[kind];
   $('#status-label').textContent = label;
   const checked = state.data && state.data.checkedAt;
-  $('#status-text').textContent = `${checked ? `Última comprobación: ${ago(checked)}` : 'Comprobando versiones…'}\nPeace Audio Hub ${state.info.version} · ${state.info.osLabel}`;
+  $('#status-text').textContent = `${checked ? `Comprobado hoy a las ${new Date(checked).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}` : 'Comprobando versiones…'}\nHub ${state.info.version} · ${state.info.osLabel}`;
   $('#status-text').style.whiteSpace = 'pre-line';
 }
 
@@ -430,16 +431,13 @@ document.querySelectorAll('.nav').forEach((n) => n.addEventListener('click', () 
 }));
 $('#q').addEventListener('input', (e) => { state.query = e.target.value; renderAll(); });
 $('#btn-refresh').addEventListener('click', () => refresh(false));
+$('#btn-sync').addEventListener('click', () => refresh(false));
 $('#btn-update-all').addEventListener('click', updateAll);
 $('#btn-open-downloads').addEventListener('click', () => window.hub.openDownloads());
 $('#btn-check-self').addEventListener('click', async () => {
   const r = await window.hub.checkSelfUpdate();
   if (r.state === 'dev') toast('La búsqueda de actualizaciones del hub solo funciona en la versión instalada.');
   else toast('Buscando una nueva versión de Peace Audio Hub…');
-});
-$('#pref-every').addEventListener('change', async (e) => {
-  state.prefs = await window.hub.setPrefs({ checkEveryMinutes: Number(e.target.value) });
-  schedule();
 });
 $('#btn-selfupdate').addEventListener('click', () => window.hub.installSelfUpdate());
 

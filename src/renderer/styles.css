@@ -196,3 +196,7 @@ select { height: 40px; padding: 0 12px; border-radius: 10px; background: var(--p
 }
 
 .view { display: flex; flex-direction: column; gap: 20px; }
+.sync-btn { margin-left: auto; width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.4); background: transparent; color: var(--gold-light); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.sync-btn:hover { background: rgba(212, 175, 55, 0.1); }
+.sync-btn.spinning svg { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
