@@ -13,3 +13,8 @@ Primera versión.
 - Catálogo remoto (`catalog.json`): los productos nuevos aparecen sin compilar otro hub.
 - Autoactualización del hub desde las Releases de este repositorio.
 - Compilación manual (workflow_dispatch) para Windows y macOS.
+
+### Corregido
+- El aviso de actualización quedaba pegado a las tarjetas de la biblioteca: ahora hay separación entre ambos.
+- La etiqueta «NUEVO» no se veía.
+- Logos de distinto tamaño en el historial de versiones.

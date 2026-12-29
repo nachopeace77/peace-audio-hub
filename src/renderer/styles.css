@@ -194,3 +194,5 @@ select { height: 40px; padding: 0 12px; border-radius: 10px; background: var(--p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.view { display: flex; flex-direction: column; gap: 20px; }
