@@ -44,7 +44,7 @@
       "repo": "nachopeace77/peace-monitor",
       "logo": "assets/products/pm-logo.png",
       "screenshot": "assets/products/pm-ui.jpg",
-      "logoHeight": 26,
+      "logoHeight": 20,
       "match": { "names": ["peace monitor", "peacemonitor"] },
       "assets": {
         "win": "^PeaceMonitor-Windows-Installer\\.exe$",

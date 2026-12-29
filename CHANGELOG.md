@@ -15,6 +15,7 @@ Primera versión.
 - Compilación manual (workflow_dispatch) para Windows y macOS.
 
 ### Corregido
+- Logo de Peace Monitor: el oficial, sin fondo, en una sola línea («PEACE MONITOR») y con «MONITOR» en el mismo dorado de la marca.
 - El aviso de actualización quedaba pegado a las tarjetas de la biblioteca: ahora hay separación entre ambos.
 - La etiqueta «NUEVO» no se veía.
 - Logos de distinto tamaño en el historial de versiones.
