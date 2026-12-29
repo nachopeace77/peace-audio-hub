@@ -2,6 +2,9 @@
 
 ## 1.0.5 · pendiente de compilar (Windows y Mac)
 
+### Cambiado
+- Etiquetas más legibles en todo el hub («ACTUALIZACIÓN DISPONIBLE», «COLECCIÓN PRIVADA», «INSTALADO», «PLUGIN · VST3 · AU», versiones, estado, historial…): letra más gruesa y un poco más grande, con los mismos colores. Las etiquetas doradas pequeñas usan el mismo dorado sin los extremos oscuros.
+
 ### Corregido
 - UnityLink Studio volvía a aparecer como desactualizado cada vez que se reinstalaba el hub (al reinstalar se borraba el registro de la versión instalada). Ahora el hub compara la fecha de instalación de UnityLink Studio con la fecha de su última versión publicada, sin depender de ese registro.
 

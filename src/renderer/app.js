@@ -306,7 +306,7 @@ function renderLibrary(updates) {
       el('img', { class: 'hero-logo', src: img(first.logo), alt: first.name }),
       el('span', { class: 'hero-sep' }),
       el('div', { class: 'hero-text' },
-        el('div', { class: 'lbl gold', style: 'display:inline-block;letter-spacing:3px', text: `ACTUALIZACIÓN DISPONIBLE · VERSIÓN ${first.latest.version}` }),
+        el('div', { class: 'lbl gold', style: 'display:inline-block;letter-spacing:2px', text: `ACTUALIZACIÓN DISPONIBLE · VERSIÓN ${first.latest.version}` }),
         el('div', { class: 'muted', text: `Instalada: ${localVersion(first)} · Publicada el ${fmtDate(first.latest.publishedAt)}` })),
       el('button', { class: 'link', onclick: () => showNotes(first, first.latest), text: 'Notas de la versión' }),
       status(first) === 'busy' ? el('div', { style: 'width:220px;position:relative' }, progressBlock(first)) : el('button', { class: 'btn-gold btn-md', onclick: () => install(first), text: 'ACTUALIZAR' })
@@ -319,7 +319,7 @@ function renderLibrary(updates) {
       el('img', { class: 'hero-np', src: '../../assets/brand/np-logo.png', alt: '' }),
       el('span', { class: 'hero-sep' }),
       el('div', { class: 'hero-text' },
-        el('div', { class: 'lbl gold', style: 'display:inline-block;letter-spacing:3px', text: loading ? 'SINCRONIZANDO' : 'TODO ESTÁ AL DÍA' }),
+        el('div', { class: 'lbl gold', style: 'display:inline-block;letter-spacing:2px', text: loading ? 'SINCRONIZANDO' : 'TODO ESTÁ AL DÍA' }),
         el('div', { class: 'muted', text: loading ? 'Consultando las versiones publicadas de cada producto…' : 'Todos los productos instalados tienen su versión más reciente.' }))
     );
   }
