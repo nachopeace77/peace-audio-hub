@@ -94,11 +94,11 @@ input, select { font-family: inherit; user-select: text; }
 .badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-family: Inter, sans-serif; letter-spacing: 0; }
 .badge.outline { border: 1px solid rgba(212, 175, 55, 0.5); color: var(--gold-light); }
 .selfupdate { margin-top: auto; margin-bottom: 10px; padding: 14px 16px; border-radius: 12px; background: #0f0e0b; border: 1px solid rgba(212, 175, 55, 0.32); display: flex; flex-direction: column; gap: 8px; }
-.status { margin-top: auto; padding: 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.06); }
+.status { margin-top: auto; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.06); }
 .selfupdate:not([hidden]) + .status { margin-top: 0; }
-.status-row { display: flex; align-items: center; gap: 10px; }
-.status-row .lbl { color: var(--text); letter-spacing: 1.5px; }
-.status .small { margin-top: 8px; }
+.status-row { display: flex; align-items: center; gap: 8px; }
+.status-row .lbl { color: var(--text); letter-spacing: 1.5px; font-size: 11px; }
+.status .small { margin-top: 4px; font-size: 11px; line-height: 1.5; }
 .dot.warn { background: var(--danger); }
 .dot.busy { animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .3; } }
@@ -197,7 +197,3 @@ select { height: 40px; padding: 0 12px; border-radius: 10px; background: var(--p
 }
 
 .view { display: flex; flex-direction: column; gap: 20px; }
-.sync-btn { margin-left: auto; width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.4); background: transparent; color: var(--gold-light); display: inline-flex; align-items: center; justify-content: center; flex: none; }
-.sync-btn:hover { background: rgba(212, 175, 55, 0.1); }
-.sync-btn.spinning svg { animation: spin 0.9s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }

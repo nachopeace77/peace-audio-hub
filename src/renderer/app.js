@@ -184,7 +184,6 @@ function notifyUpdates() {
 }
 
 function setStatus(kind) {
-  $('#btn-sync').classList.toggle('spinning', kind === 'busy');
   const dot = $('#status-dot');
   dot.className = 'dot' + (kind === 'busy' ? ' busy' : kind === 'error' || kind === 'partial' ? ' warn' : '');
   const label = {
@@ -431,7 +430,6 @@ document.querySelectorAll('.nav').forEach((n) => n.addEventListener('click', () 
 }));
 $('#q').addEventListener('input', (e) => { state.query = e.target.value; renderAll(); });
 $('#btn-refresh').addEventListener('click', () => refresh(false));
-$('#btn-sync').addEventListener('click', () => refresh(false));
 $('#btn-update-all').addEventListener('click', updateAll);
 $('#btn-open-downloads').addEventListener('click', () => window.hub.openDownloads());
 $('#btn-check-self').addEventListener('click', async () => {

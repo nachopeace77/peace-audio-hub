@@ -15,7 +15,8 @@ Primera versión.
 - Compilación manual (workflow_dispatch) para Windows y macOS.
 
 ### Cambiado
-- Las actualizaciones se buscan solo al abrir el hub (ya no cada cierto tiempo) y con el nuevo botón de actualización manual junto al estado del sistema.
+- Las actualizaciones se buscan solo al abrir el hub (ya no cada cierto tiempo) o con el botón «Comprobar».
+- Recuadro de sincronización más compacto.
 - Al abrir el hub aparece un aviso por cada versión nueva disponible.
 
 ### Corregido
