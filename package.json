@@ -1,7 +1,7 @@
 {
   "name": "peace-audio-hub",
   "productName": "Peace Audio Hub",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Peace Audio Hub · Centro de gestión del software de Peace Audio Labs",
   "author": "Peace Audio Labs · Designed by Nacho Peace",
   "license": "UNLICENSED",
@@ -59,7 +59,7 @@
     },
     "nsis": {
       "oneClick": false,
-      "perMachine": false,
+      "perMachine": true,
       "allowToChangeInstallationDirectory": false,
       "deleteAppDataOnUninstall": true,
       "createDesktopShortcut": true,
@@ -67,7 +67,8 @@
       "shortcutName": "Peace Audio Hub",
       "uninstallDisplayName": "Peace Audio Hub",
       "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico"
+      "uninstallerIcon": "build/icon.ico",
+      "allowElevation": true
     },
     "mac": {
       "target": [

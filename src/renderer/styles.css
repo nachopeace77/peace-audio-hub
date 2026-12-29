@@ -197,3 +197,4 @@ select { height: 40px; padding: 0 12px; border-radius: 10px; background: var(--p
 }
 
 .view { display: flex; flex-direction: column; gap: 20px; }
+.selfupdate .btn-sm { width: 100%; padding: 0 8px; font-size: 10px; letter-spacing: 1px; }

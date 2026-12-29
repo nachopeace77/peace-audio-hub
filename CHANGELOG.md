@@ -1,5 +1,11 @@
 # Historial de cambios · Peace Audio Hub
 
+## 1.0.2 · pendiente de compilar (Windows)
+
+### Corregido
+- La autoactualización del hub no se aplicaba cuando el hub estaba instalado para todos los usuarios (Archivos de programa). Ahora el instalador siempre instala en Archivos de programa y las actualizaciones piden permiso de administrador y se instalan en el mismo lugar.
+- El botón «Reiniciar y actualizar» quedaba cortado dentro de su recuadro.
+
 ## 1.0.1 · 29/12/2026 · compilada para Windows
 
 ### Cambiado
