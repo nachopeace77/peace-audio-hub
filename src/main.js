@@ -59,7 +59,7 @@ function createWindow() {
     height: 900,
     minWidth: 1120,
     minHeight: 720,
-    show: false,
+    show: true,
     backgroundColor: '#08080a',
     title: 'Peace Audio Hub',
     icon: path.join(__dirname, '..', 'assets', 'brand', 'app-icon.png'),
@@ -78,9 +78,9 @@ function createWindow() {
   });
   win.removeMenu();
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
-  win.once('ready-to-show', () => win.show());
-  // Si la página tarda en avisar que está lista, la ventana se muestra igual.
-  setTimeout(() => { if (win && !win.isDestroyed() && !win.isVisible()) { log('ready-to-show tardó: se muestra la ventana.'); win.show(); } }, 4000);
+  // La ventana se muestra al instante (fondo oscuro, sin destello) y la interfaz aparece en cuanto carga.
+  const t0 = Date.now();
+  win.webContents.once('did-finish-load', () => log(`Interfaz cargada en ${Date.now() - t0} ms.`));
   win.webContents.on('render-process-gone', (_e, d) => log('La interfaz se cerró:', d && d.reason));
   win.webContents.on('did-fail-load', (_e, code, desc) => log('No cargó la interfaz:', code, desc));
   // Ningún enlace se abre dentro del hub: van al navegador del sistema.

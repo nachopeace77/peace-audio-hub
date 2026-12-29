@@ -1,6 +1,11 @@
 # Historial de cambios · Peace Audio Hub
 
-## 1.0.3 · pendiente de compilar (Windows)
+## 1.0.4 · pendiente de compilar (Windows)
+
+### Corregido
+- El hub tardaba unos 4 segundos en mostrar la ventana al abrir: esperaba una señal de «lista» que en Windows no llegaba. Ahora la ventana se muestra al instante.
+
+## 1.0.3 · 29/12/2026 · compilada para Windows
 
 ### Corregido
 - El hub abría la primera vez y después no volvía a abrir: si quedaba una copia trabada en segundo plano (sin ventana), las siguientes se cerraban solas. Ahora, al intentar abrirlo, la copia existente muestra su ventana (o la crea si no la tiene), y al cerrar la ventana el hub termina por completo.
