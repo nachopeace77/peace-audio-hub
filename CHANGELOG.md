@@ -1,6 +1,6 @@
 # Historial de cambios · Peace Audio Hub
 
-## 1.0.0 · pendiente de compilar (Windows)
+## 1.0.0 · 29/12/2026 · compilada para Windows
 
 Primera versión.
 
