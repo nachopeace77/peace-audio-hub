@@ -315,7 +315,7 @@ function renderLibrary(updates) {
         el('span', { class: 'lbl tag', text: p.kind }),
         p.isNew ? el('span', { class: 'lbl tag tag-new', text: 'NUEVO' }) : ''),
       el('div', { class: 'card-body' },
-        p.logo ? el('img', { class: 'card-logo', src: img(p.logo), alt: p.name, style: `height:${p.logoHeight || 22}px` }) : el('div', { class: 'card-name', text: p.name }),
+        el('div', { class: 'logo-slot' }, p.logo ? el('img', { class: 'card-logo', src: img(p.logo), alt: p.name, style: `height:${p.logoHeight || 20}px` }) : el('div', { class: 'card-name', text: p.name })),
         el('div', { class: 'card-desc', text: p.description }),
         el('div', { class: 'card-foot' },
           status(p) === 'busy' ? '' : el('span', { class: 'lbl ver-lbl', text: versionLabel(p) }),
@@ -326,7 +326,7 @@ function renderLibrary(updates) {
 
 function row(p, right, sub) {
   return el('div', { class: 'row' },
-    p.logo ? el('img', { class: 'row-logo', src: img(p.logo), alt: p.name, style: `height:${p.logoHeight || 22}px` }) : el('div', { class: 'card-name row-logo', text: p.name }),
+    p.logo ? el('img', { class: 'row-logo', src: img(p.logo), alt: p.name, style: `height:${Math.round((p.logoHeight || 20) * 0.85)}px` }) : el('div', { class: 'card-name row-logo', text: p.name }),
     el('div', { class: 'row-main' }, el('div', { class: 'pref-title', text: p.name }), el('div', { class: 'muted small', text: sub })),
     right);
 }
@@ -383,7 +383,7 @@ function renderHistory() {
     }
     box.append(el('div', { class: 'hist' },
       el('div', { class: 'hist-head' },
-        p.logo ? el('img', { class: 'row-logo', src: img(p.logo), alt: p.name, style: `height:${p.logoHeight || 22}px` }) : el('div', { class: 'card-name', text: p.name }),
+        p.logo ? el('img', { class: 'row-logo', src: img(p.logo), alt: p.name, style: `height:${Math.round((p.logoHeight || 20) * 0.85)}px` }) : el('div', { class: 'card-name', text: p.name }),
         el('div', { class: 'muted small', text: p.local && p.local.installed ? `Instalada: ${p.local.version || 'versión no identificada'}` : 'No instalado' })),
       versions));
   }

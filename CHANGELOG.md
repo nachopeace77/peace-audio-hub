@@ -19,6 +19,7 @@ Primera versión.
 - Al abrir el hub aparece un aviso por cada versión nueva disponible.
 
 ### Corregido
+- Logos de los productos igualados: se recortó el espacio vacío de cada imagen y se ajustó su tamaño para que todos se vean de un tamaño similar en la biblioteca y en el historial.
 - Logo de Peace Monitor: el oficial, sin fondo, en una sola línea («PEACE MONITOR») y con «MONITOR» en el mismo dorado de la marca.
 - El aviso de actualización quedaba pegado a las tarjetas de la biblioteca: ahora hay separación entre ambos.
 - La etiqueta «NUEVO» no se veía.

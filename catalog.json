@@ -11,9 +11,14 @@
       "repo": "nachopeace77/unity-vocal-pro",
       "logo": "assets/products/uvp-logo.png",
       "screenshot": "assets/products/uvp-ui.jpg",
-      "logoHeight": 22,
+      "logoHeight": 30,
       "isNew": true,
-      "match": { "names": ["unity vocal pro", "unityvocalpro"] },
+      "match": {
+        "names": [
+          "unity vocal pro",
+          "unityvocalpro"
+        ]
+      },
       "assets": {
         "win": "^UnityVocalPro-Windows-Installer\\.exe$",
         "mac": "^UnityVocalPro-macOS-Installer\\.pkg$"
@@ -28,8 +33,13 @@
       "repo": "nachopeace77/unityflow-releases",
       "logo": "assets/products/uf-logo.png",
       "screenshot": "assets/products/uf-ui.jpg",
-      "logoHeight": 30,
-      "match": { "names": ["unity flow", "unityflow"] },
+      "logoHeight": 20,
+      "match": {
+        "names": [
+          "unity flow",
+          "unityflow"
+        ]
+      },
       "assets": {
         "win": "^UnityFlow-Windows-Installer\\.exe$",
         "mac": "^UnityFlow-macOS-Installer\\.pkg$"
@@ -44,8 +54,13 @@
       "repo": "nachopeace77/peace-monitor",
       "logo": "assets/products/pm-logo.png",
       "screenshot": "assets/products/pm-ui.jpg",
-      "logoHeight": 20,
-      "match": { "names": ["peace monitor", "peacemonitor"] },
+      "logoHeight": 17,
+      "match": {
+        "names": [
+          "peace monitor",
+          "peacemonitor"
+        ]
+      },
       "assets": {
         "win": "^PeaceMonitor-Windows-Installer\\.exe$",
         "mac": "^PeaceMonitor-macOS-Installer\\.pkg$"
@@ -60,8 +75,13 @@
       "repo": "nachopeace77/unity-session-pro",
       "logo": "assets/products/usp-logo.png",
       "screenshot": "assets/products/usp-ui.jpg",
-      "logoHeight": 22,
-      "match": { "names": ["unity session pro", "unitysessionpro"] },
+      "logoHeight": 17,
+      "match": {
+        "names": [
+          "unity session pro",
+          "unitysessionpro"
+        ]
+      },
       "assets": {
         "win": "^UnitySessionPro-Setup\\.exe$",
         "mac": "^UnitySessionPro\\.dmg$",
@@ -77,8 +97,16 @@
       "repo": "nachopeace77/unitylink-releases",
       "logo": "assets/products/ul-logo.png",
       "screenshot": "assets/products/ul-ui.jpg",
-      "logoHeight": 22,
-      "match": { "names": ["unitylink", "unity link"], "exclude": ["studio"] },
+      "logoHeight": 23,
+      "match": {
+        "names": [
+          "unitylink",
+          "unity link"
+        ],
+        "exclude": [
+          "studio"
+        ]
+      },
       "assets": {
         "win": "^UnityLink-Windows-Setup\\.exe$",
         "mac": "^UnityLink-macOS-Installer\\.pkg$"
@@ -93,8 +121,13 @@
       "repo": "nachopeace77/unitylink-releases",
       "logo": "assets/products/uls-logo.png",
       "screenshot": "assets/products/uls-ui.jpg",
-      "logoHeight": 22,
-      "match": { "names": ["unitylink studio", "unity link studio"] },
+      "logoHeight": 21,
+      "match": {
+        "names": [
+          "unitylink studio",
+          "unity link studio"
+        ]
+      },
       "assets": {
         "win": "^UnityLink-Studio-Windows-Setup\\.exe$",
         "mac": "^UnityLink-Studio-macOS\\.dmg$"
