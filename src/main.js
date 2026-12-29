@@ -34,8 +34,8 @@ function send(channel, payload) {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1280,
-    height: 800,
+    width: 1360,
+    height: 900,
     minWidth: 1120,
     minHeight: 720,
     show: false,
