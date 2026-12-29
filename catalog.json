@@ -11,7 +11,7 @@
       "repo": "nachopeace77/unity-vocal-pro",
       "logo": "assets/products/uvp-logo.png",
       "screenshot": "assets/products/uvp-ui.jpg",
-      "logoHeight": 30,
+      "logoHeight": 19,
       "isNew": true,
       "match": {
         "names": [
@@ -33,7 +33,7 @@
       "repo": "nachopeace77/unityflow-releases",
       "logo": "assets/products/uf-logo.png",
       "screenshot": "assets/products/uf-ui.jpg",
-      "logoHeight": 20,
+      "logoHeight": 14,
       "match": {
         "names": [
           "unity flow",
@@ -54,7 +54,7 @@
       "repo": "nachopeace77/peace-monitor",
       "logo": "assets/products/pm-logo.png",
       "screenshot": "assets/products/pm-ui.jpg",
-      "logoHeight": 17,
+      "logoHeight": 13,
       "match": {
         "names": [
           "peace monitor",
@@ -75,7 +75,7 @@
       "repo": "nachopeace77/unity-session-pro",
       "logo": "assets/products/usp-logo.png",
       "screenshot": "assets/products/usp-ui.jpg",
-      "logoHeight": 17,
+      "logoHeight": 14,
       "match": {
         "names": [
           "unity session pro",
