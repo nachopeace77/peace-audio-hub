@@ -19,8 +19,7 @@ Primera versión.
 - Al abrir el hub aparece un aviso por cada versión nueva disponible.
 
 ### Corregido
-- Logo oficial de Unity Vocal Pro (horizontal, fondo transparente).
-- Nuevo logo de Unity Flow con la tipografía de la serie Unity (Barlow SemiBold), igual que Unity Vocal Pro.
+- Nuevo logo de Unity Vocal Pro con la tipografía de Unity Flow (UNITY en Barlow SemiBold + VOCAL PRO en Barlow Regular).
 - Logos de los productos igualados: se recortó el espacio vacío de cada imagen y las letras «UNITY» (y «PEACE MONITOR») tienen ahora la misma altura en todas las tarjetas y en el historial.
 - Logo de Peace Monitor: el oficial, sin fondo, en una sola línea («PEACE MONITOR») y con «MONITOR» en el mismo dorado de la marca.
 - El aviso de actualización quedaba pegado a las tarjetas de la biblioteca: ahora hay separación entre ambos.

@@ -11,7 +11,7 @@
       "repo": "nachopeace77/unity-vocal-pro",
       "logo": "assets/products/uvp-logo.png",
       "screenshot": "assets/products/uvp-ui.jpg",
-      "logoHeight": 19,
+      "logoHeight": 14,
       "isNew": true,
       "match": {
         "names": [
@@ -33,7 +33,7 @@
       "repo": "nachopeace77/unityflow-releases",
       "logo": "assets/products/uf-logo.png",
       "screenshot": "assets/products/uf-ui.jpg",
-      "logoHeight": 19,
+      "logoHeight": 14,
       "match": {
         "names": [
           "unity flow",
