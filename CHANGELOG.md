@@ -1,6 +1,11 @@
 # Historial de cambios · Peace Audio Hub
 
-## 1.0.4 · pendiente de compilar (Windows)
+## 1.0.5 · pendiente de compilar (Windows y Mac)
+
+### Corregido
+- UnityLink Studio volvía a aparecer como desactualizado cada vez que se reinstalaba el hub (al reinstalar se borraba el registro de la versión instalada). Ahora el hub compara la fecha de instalación de UnityLink Studio con la fecha de su última versión publicada, sin depender de ese registro.
+
+## 1.0.4 · 29/12/2026 · compilada para Windows
 
 ### Corregido
 - El hub tardaba unos 4 segundos en mostrar la ventana al abrir: esperaba una señal de «lista» que en Windows no llegaba. Ahora la ventana se muestra al instante.

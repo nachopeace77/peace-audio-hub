@@ -66,7 +66,21 @@ async function windowsPrograms() {
   return outs.flatMap(parseReg).map((x) => ({
     name: x.DisplayName,
     version: x.DisplayVersion || null,
+    exe: exeFromReg(x),
   }));
+}
+
+// Ruta del programa instalado (DisplayIcon o InstallLocation del Registro).
+function exeFromReg(x) {
+  const icon = String(x.DisplayIcon || '').replace(/^"|"$/g, '').replace(/,\s*-?\d+$/, '').replace(/^"|"$/g, '');
+  if (icon && /\.exe$/i.test(icon)) return icon;
+  const loc = String(x.InstallLocation || '').replace(/^"|"$/g, '');
+  return loc || null;
+}
+
+// Fecha de instalación: fecha del archivo del programa instalado.
+function installedAt(file) {
+  try { return fs.statSync(file).mtime.toISOString(); } catch { return null; }
 }
 
 function listDirSafe(dir) {
@@ -108,7 +122,7 @@ async function detectWindows(products) {
   for (const p of products) {
     const prog = programs.find((x) => matches(p, x.name));
     if (prog) {
-      result[p.id] = { installed: true, version: prog.version, source: 'registry' };
+      result[p.id] = { installed: true, version: prog.version, source: 'registry', installedAt: prog.exe ? installedAt(prog.exe) : null };
       continue;
     }
     if (p.type === 'plugin') {
@@ -147,7 +161,7 @@ async function detectMac(products) {
     const pool = p.type === 'app' ? apps : [...au, ...vst3];
     const b = pool.find((f) => matches(p, path.basename(f).replace(/\.(app|vst3|component)$/i, '')));
     result[p.id] = b
-      ? { installed: true, version: await plistVersion(b), source: 'bundle' }
+      ? { installed: true, version: await plistVersion(b), source: 'bundle', installedAt: installedAt(path.join(b, 'Contents', 'Info.plist')) }
       : { installed: false, version: null };
   }
   return result;

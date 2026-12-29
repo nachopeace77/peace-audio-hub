@@ -97,8 +97,26 @@ function status(p) {
 function baseStatus(p) {
   if (!p.latest) return p.local && p.local.installed ? 'installed' : 'unavailable';
   if (!p.local || !p.local.installed) return 'get';
+  // Productos cuyo programa declara otra numeración (UnityLink Studio): se compara
+  // la fecha de instalación con la fecha de publicación de su última versión.
+  if (p.versionCheck === 'date') return isOutdatedByDate(p) ? 'update' : 'installed';
   if (p.local.version && cmpVersion(p.latest.version, p.local.version) > 0) return 'update';
   return 'installed';
+}
+
+// Desactualizado si el programa instalado es claramente anterior a la última versión
+// publicada (margen de 12 h entre compilación y publicación).
+function isOutdatedByDate(p) {
+  const inst = p.local && p.local.installedAt ? new Date(p.local.installedAt).getTime() : null;
+  const pub = p.latest && p.latest.publishedAt ? new Date(p.latest.publishedAt).getTime() : null;
+  if (!inst || !pub) return false;
+  return pub - inst > 12 * 3600 * 1000;
+}
+
+// Versión que se muestra como instalada.
+function localVersion(p) {
+  if (p.versionCheck === 'date' && p.latest && !isOutdatedByDate(p)) return p.latest.version;
+  return (p.local && p.local.version) || '—';
 }
 
 function products() {
@@ -189,7 +207,7 @@ async function refresh(initial) {
 function notifyUpdates() {
   state.notified = true;
   const ups = products().filter((p) => status(p) === 'update');
-  for (const p of ups) toast(`Nueva versión disponible: ${p.name} ${p.latest.version}. Tienes la ${p.local.version}.`);
+  for (const p of ups) toast(`Nueva versión disponible: ${p.name} ${p.latest.version}. Tienes la ${localVersion(p)}.`);
 }
 
 function setStatus(kind) {
@@ -271,7 +289,7 @@ function progressBlock(p) {
 }
 
 function versionLabel(p) {
-  if (p.local && p.local.installed) return `V ${p.local.version || '—'}`;
+  if (p.local && p.local.installed) return `V ${localVersion(p)}`;
   if (p.latest) return `V ${p.latest.version}`;
   return '';
 }
@@ -289,7 +307,7 @@ function renderLibrary(updates) {
       el('span', { class: 'hero-sep' }),
       el('div', { class: 'hero-text' },
         el('div', { class: 'lbl gold', style: 'display:inline-block;letter-spacing:3px', text: `ACTUALIZACIÓN DISPONIBLE · VERSIÓN ${first.latest.version}` }),
-        el('div', { class: 'muted', text: `Instalada: ${first.local.version} · Publicada el ${fmtDate(first.latest.publishedAt)}` })),
+        el('div', { class: 'muted', text: `Instalada: ${localVersion(first)} · Publicada el ${fmtDate(first.latest.publishedAt)}` })),
       el('button', { class: 'link', onclick: () => showNotes(first, first.latest), text: 'Notas de la versión' }),
       status(first) === 'busy' ? el('div', { style: 'width:220px;position:relative' }, progressBlock(first)) : el('button', { class: 'btn-gold btn-md', onclick: () => install(first), text: 'ACTUALIZAR' })
     );
@@ -352,7 +370,7 @@ function renderUpdates(updates) {
       el('div', { style: 'display:flex;align-items:center;gap:12px;min-width:240px;justify-content:flex-end' },
         el('button', { class: 'x-btn', onclick: () => showNotes(p, p.latest), text: 'Notas de la versión' }),
         actionFor(p, 'md')),
-      `Instalada: ${p.local.version} · Disponible: ${p.latest.version} · ${fmtSize(p.latest.asset.size)}`));
+      `Instalada: ${localVersion(p)} · Disponible: ${p.latest.version} · ${fmtSize(p.latest.asset.size)}`));
   }
 }
 
@@ -381,7 +399,7 @@ function renderHistory() {
     const versions = el('div', { class: 'hist-versions' });
     if (!p.history.length) versions.append(el('span', { class: 'muted small', text: 'Sin versiones publicadas para esta plataforma.' }));
     for (const h of p.history) {
-      const current = p.local && p.local.installed && p.local.version && cmpVersion(h.version, p.local.version) === 0;
+      const current = p.local && p.local.installed && cmpVersion(h.version, localVersion(p)) === 0;
       versions.append(el('button', {
         class: 'chip' + (current ? ' current' : ''),
         title: current ? 'Versión instalada' : `Publicada el ${fmtDate(h.publishedAt)}`,
@@ -392,7 +410,7 @@ function renderHistory() {
     box.append(el('div', { class: 'hist' },
       el('div', { class: 'hist-head' },
         p.logo ? el('img', { class: 'row-logo', src: img(p.logo), alt: p.name, style: `height:${Math.round((p.logoHeight || 20) * 0.85)}px` }) : el('div', { class: 'card-name', text: p.name }),
-        el('div', { class: 'muted small', text: p.local && p.local.installed ? `Instalada: ${p.local.version || 'versión no identificada'}` : 'No instalado' })),
+        el('div', { class: 'muted small', text: p.local && p.local.installed ? `Instalada: ${localVersion(p)}` : 'No instalado' })),
       versions));
   }
 }
