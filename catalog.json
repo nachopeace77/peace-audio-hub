@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "products": [
+    {
+      "id": "unity-vocal-pro",
+      "name": "Unity Vocal Pro",
+      "kind": "PLUGIN · VST3 · ARA",
+      "type": "plugin",
+      "description": "Nivelador de voces por ganancia pura",
+      "repo": "nachopeace77/unity-vocal-pro",
+      "logo": "assets/products/uvp-logo.png",
+      "screenshot": "assets/products/uvp-ui.jpg",
+      "logoHeight": 22,
+      "isNew": true,
+      "match": { "names": ["unity vocal pro", "unityvocalpro"] },
+      "assets": {
+        "win": "^UnityVocalPro-Windows-Installer\\.exe$",
+        "mac": "^UnityVocalPro-macOS-Installer\\.pkg$"
+      }
+    },
+    {
+      "id": "unity-flow",
+      "name": "Unity Flow",
+      "kind": "PLUGIN · VST3 · AU",
+      "type": "plugin",
+      "description": "Gain staging automático y transparente",
+      "repo": "nachopeace77/unityflow-releases",
+      "logo": "assets/products/uf-logo.png",
+      "screenshot": "assets/products/uf-ui.jpg",
+      "logoHeight": 30,
+      "match": { "names": ["unity flow", "unityflow"] },
+      "assets": {
+        "win": "^UnityFlow-Windows-Installer\\.exe$",
+        "mac": "^UnityFlow-macOS-Installer\\.pkg$"
+      }
+    },
+    {
+      "id": "peace-monitor",
+      "name": "Peace Monitor",
+      "kind": "PLUGIN · VST3 · AU",
+      "type": "plugin",
+      "description": "Analizador de mastering profesional",
+      "repo": "nachopeace77/peace-monitor",
+      "logo": "assets/products/pm-logo.png",
+      "screenshot": "assets/products/pm-ui.jpg",
+      "logoHeight": 26,
+      "match": { "names": ["peace monitor", "peacemonitor"] },
+      "assets": {
+        "win": "^PeaceMonitor-Windows-Installer\\.exe$",
+        "mac": "^PeaceMonitor-macOS-Installer\\.pkg$"
+      }
+    },
+    {
+      "id": "unity-session-pro",
+      "name": "Unity Session Pro",
+      "kind": "APLICACIÓN",
+      "type": "app",
+      "description": "Creación de sesiones a partir de stems",
+      "repo": "nachopeace77/unity-session-pro",
+      "logo": "assets/products/usp-logo.png",
+      "screenshot": "assets/products/usp-ui.jpg",
+      "logoHeight": 22,
+      "match": { "names": ["unity session pro", "unitysessionpro"] },
+      "assets": {
+        "win": "^UnitySessionPro-Setup\\.exe$",
+        "mac": "^UnitySessionPro\\.dmg$",
+        "macIntel": "^UnitySessionPro-Intel\\.dmg$"
+      }
+    },
+    {
+      "id": "unitylink",
+      "name": "UnityLink",
+      "kind": "PLUGIN · VST3 · AU",
+      "type": "plugin",
+      "description": "Transmisión de sesiones en tiempo real",
+      "repo": "nachopeace77/unitylink-releases",
+      "logo": "assets/products/ul-logo.png",
+      "screenshot": "assets/products/ul-ui.jpg",
+      "logoHeight": 22,
+      "match": { "names": ["unitylink", "unity link"], "exclude": ["studio"] },
+      "assets": {
+        "win": "^UnityLink-Windows-Setup\\.exe$",
+        "mac": "^UnityLink-macOS-Installer\\.pkg$"
+      }
+    },
+    {
+      "id": "unitylink-studio",
+      "name": "UnityLink Studio",
+      "kind": "APLICACIÓN",
+      "type": "app",
+      "description": "Centro de administración de UnityLink",
+      "repo": "nachopeace77/unitylink-releases",
+      "logo": "assets/products/uls-logo.png",
+      "screenshot": "assets/products/uls-ui.jpg",
+      "logoHeight": 22,
+      "match": { "names": ["unitylink studio", "unity link studio"] },
+      "assets": {
+        "win": "^UnityLink-Studio-Windows-Setup\\.exe$",
+        "mac": "^UnityLink-Studio-macOS\\.dmg$"
+      }
+    }
+  ]
+}

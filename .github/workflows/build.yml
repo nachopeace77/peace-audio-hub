@@ -1,0 +1,86 @@
+# Compilación de Peace Audio Hub.
+# SOLO se ejecuta a mano (Actions -> "Build Peace Audio Hub" -> Run workflow).
+# Subir código al repositorio NO compila nada.
+#
+#  - platform: windows | mac
+#  - publish: si es "true", crea/actualiza la Release vX.Y.Z (versión de package.json)
+#    con el instalador y el archivo de autoactualización (latest.yml / latest-mac.yml).
+#    Si es "false", solo deja el instalador como artefacto descargable del workflow.
+
+name: Build Peace Audio Hub
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Plataforma"
+        required: true
+        default: windows
+        type: choice
+        options: [windows, mac]
+      publish:
+        description: "Publicar como Release (autoactualización)"
+        required: true
+        default: "true"
+        type: choice
+        options: ["true", "false"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    if: ${{ inputs.platform == 'windows' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+      - name: Compilar instalador de Windows
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.publish }}" = "true" ]; then
+            npx electron-builder --win --x64 --publish always
+          else
+            npx electron-builder --win --x64 --publish never
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PeaceAudioHub-Windows
+          path: |
+            dist/*.exe
+            dist/latest.yml
+
+  mac:
+    if: ${{ inputs.platform == 'mac' }}
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+      - name: Compilar app de macOS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          if [ "${{ inputs.publish }}" = "true" ]; then
+            npx electron-builder --mac --publish always
+          else
+            npx electron-builder --mac --publish never
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PeaceAudioHub-macOS
+          path: |
+            dist/*.dmg
+            dist/latest-mac.yml

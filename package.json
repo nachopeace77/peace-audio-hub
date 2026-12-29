@@ -1,0 +1,58 @@
+{
+  "name": "peace-audio-hub",
+  "productName": "Peace Audio Hub",
+  "version": "1.0.0",
+  "description": "Peace Audio Hub · Centro de gestión del software de Peace Audio Labs",
+  "author": "Peace Audio Labs · Designed by Nacho Peace",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check.js",
+    "dist:win": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "@fontsource/allura": "^5.1.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/montserrat": "^5.1.0",
+    "@fontsource/rajdhani": "^5.1.0",
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.peaceaudiolabs.hub",
+    "productName": "Peace Audio Hub",
+    "copyright": "© Peace Audio Labs",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "assets/**/*", "catalog.json", "package.json"],
+    "publish": [{ "provider": "github", "owner": "nachopeace77", "repo": "peace-audio-hub" }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "PeaceAudioHub-Windows-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "deleteAppDataOnUninstall": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Peace Audio Hub",
+      "uninstallDisplayName": "Peace Audio Hub",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "icon": "build/icon.png",
+      "category": "public.app-category.music",
+      "artifactName": "PeaceAudioHub-macOS.${ext}"
+    }
+  }
+}

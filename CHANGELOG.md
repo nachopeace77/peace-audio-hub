@@ -1,0 +1,15 @@
+# Historial de cambios · Peace Audio Hub
+
+## 1.0.0 · pendiente de compilar (Windows)
+
+Primera versión.
+
+### Añadido
+- Pantalla de acceso con contraseña verificada en el servidor de UnityLink Studio (`link.peaceaudiolabspro.com`). Se solicita solo la primera vez; la autorización queda cifrada en el equipo y se borra al desinstalar.
+- Biblioteca con seis productos: Unity Vocal Pro (nuevo), Unity Flow, Peace Monitor, Unity Session Pro, UnityLink y UnityLink Studio, con logos oficiales y capturas de su interfaz.
+- Detección de la versión instalada de cada producto (lista de programas de Windows y carpeta VST3).
+- Descarga con progreso, cancelación e instalación con permisos de administrador.
+- Aviso destacado de actualización, botón «Actualizar todo», búsqueda, historial de versiones con notas, descargas de la sesión y preferencias.
+- Catálogo remoto (`catalog.json`): los productos nuevos aparecen sin compilar otro hub.
+- Autoactualización del hub desde las Releases de este repositorio.
+- Compilación manual (workflow_dispatch) para Windows y macOS.
