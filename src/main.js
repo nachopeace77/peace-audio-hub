@@ -17,13 +17,34 @@ const DEFAULT_PREFS = {};
 let win = null;
 const busy = new Set(); // productos en descarga/instalación
 
-if (!app.requestSingleInstanceLock()) {
-  app.quit();
-} else {
-  app.on('second-instance', () => {
-    if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
-  });
+// ---------------------------------------------------------------- registro de diagnóstico
+// main.log en la carpeta de datos del hub (se borra al desinstalar). Sin datos sensibles.
+const fs = require('fs');
+function log(...args) {
+  try {
+    const line = `[${new Date().toISOString()}] ${args.map((a) => (a instanceof Error ? a.stack : String(a))).join(' ')}\n`;
+    const file = path.join(app.getPath('userData'), 'main.log');
+    try { if (fs.statSync(file).size > 512 * 1024) fs.renameSync(file, file + '.old'); } catch { /* no existe */ }
+    fs.appendFileSync(file, line);
+  } catch { /* sin registro */ }
 }
+process.on('uncaughtException', (e) => log('ERROR no controlado:', e));
+process.on('unhandledRejection', (e) => log('PROMESA rechazada:', e));
+
+// ---------------------------------------------------------------- una sola copia abierta
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) {
+  log('Ya hay otra copia del hub abierta: se le pide que muestre su ventana.');
+  app.exit(0);
+}
+app.on('second-instance', () => {
+  log('Se intentó abrir otra copia: se muestra la ventana existente.');
+  // Si la copia que quedó abierta no tiene ventana, la crea: el hub nunca queda abierto sin ventana.
+  if (!win || win.isDestroyed()) { createWindow(); return; }
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+});
 
 app.setAppUserModelId('com.peaceaudiolabs.hub');
 nativeTheme.themeSource = 'dark';
@@ -58,6 +79,10 @@ function createWindow() {
   win.removeMenu();
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.once('ready-to-show', () => win.show());
+  // Si la página tarda en avisar que está lista, la ventana se muestra igual.
+  setTimeout(() => { if (win && !win.isDestroyed() && !win.isVisible()) { log('ready-to-show tardó: se muestra la ventana.'); win.show(); } }, 4000);
+  win.webContents.on('render-process-gone', (_e, d) => log('La interfaz se cerró:', d && d.reason));
+  win.webContents.on('did-fail-load', (_e, code, desc) => log('No cargó la interfaz:', code, desc));
   // Ningún enlace se abre dentro del hub: van al navegador del sistema.
   win.webContents.setWindowOpenHandler(({ url }) => {
     openSafe(url);
@@ -132,14 +157,16 @@ ipcMain.handle('hub:setPrefs', (_e, prefs) => {
 
 // ---------------------------------------------------------------- autoactualización del hub
 autoUpdater.autoDownload = true;
-autoUpdater.autoInstallOnAppQuit = true;
+// La actualización del hub se instala solo al pulsar «Reiniciar y actualizar»:
+// así cerrar el hub nunca queda esperando a un instalador.
+autoUpdater.autoInstallOnAppQuit = false;
 autoUpdater.on('update-available', (i) => send('hub:selfUpdate', { state: 'available', version: i.version }));
 autoUpdater.on('download-progress', (p) => send('hub:selfUpdate', { state: 'downloading', percent: Math.round(p.percent) }));
 autoUpdater.on('update-downloaded', (i) => {
   auth.markUpdatePending();
   send('hub:selfUpdate', { state: 'ready', version: i.version });
 });
-autoUpdater.on('error', () => send('hub:selfUpdate', { state: 'error' }));
+autoUpdater.on('error', (e) => { log('Autoactualización:', e); send('hub:selfUpdate', { state: 'error' }); });
 
 ipcMain.handle('hub:checkSelfUpdate', async () => {
   if (!app.isPackaged) return { state: 'dev' };
@@ -152,9 +179,12 @@ ipcMain.handle('hub:installSelfUpdate', () => {
 
 // ---------------------------------------------------------------- ciclo de vida
 app.whenReady().then(() => {
+  if (!gotLock) return;
+  log(`Inicio · Peace Audio Hub ${app.getVersion()} · ${process.platform} ${process.arch}`);
   createWindow();
   if (app.isPackaged) setTimeout(() => autoUpdater.checkForUpdates().catch(() => {}), 4000);
 });
 
-app.on('window-all-closed', () => app.quit());
-app.on('activate', () => { if (!win) createWindow(); });
+// Al cerrar la ventana el hub termina por completo (no queda nada en segundo plano).
+app.on('window-all-closed', () => { log('Ventana cerrada: el hub termina.'); app.exit(0); });
+app.on('activate', () => { if (gotLock && (!win || win.isDestroyed())) createWindow(); });

@@ -1,5 +1,16 @@
 # Historial de cambios · Peace Audio Hub
 
+## 1.0.3 · pendiente de compilar (Windows)
+
+### Corregido
+- El hub abría la primera vez y después no volvía a abrir: si quedaba una copia trabada en segundo plano (sin ventana), las siguientes se cerraban solas. Ahora, al intentar abrirlo, la copia existente muestra su ventana (o la crea si no la tiene), y al cerrar la ventana el hub termina por completo.
+- Cerrar el hub ya no intenta instalar una actualización pendiente (podía dejarlo colgado): la actualización del hub se instala solo con «Reiniciar y actualizar».
+- Si la actualización automática falla, el hub lo avisa en lugar de quedarse en «Descargando… 100 %».
+- La ventana se muestra aunque la interfaz tarde en cargar.
+
+### Añadido
+- Registro de diagnóstico (main.log en la carpeta de datos del hub) para encontrar fallos más rápido.
+
 ## 1.0.2 · pendiente de compilar (Windows)
 
 ### Corregido

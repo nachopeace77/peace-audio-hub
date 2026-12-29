@@ -459,6 +459,10 @@ window.hub.onSelfUpdate((d) => {
     box.hidden = false;
     $('#selfupdate-text').textContent = d.state === 'available' ? `Descargando la versión ${d.version}…` : `Descargando… ${d.percent || 0}%`;
     $('#btn-selfupdate').hidden = true;
+  } else if (d.state === 'error') {
+    box.hidden = false;
+    $('#selfupdate-text').textContent = 'No se pudo instalar la actualización automáticamente. Descarga el instalador nuevo desde GitHub.';
+    $('#btn-selfupdate').hidden = true;
   } else if (d.state === 'ready') {
     box.hidden = false;
     $('#selfupdate-text').textContent = `La versión ${d.version} está lista para instalarse.`;
