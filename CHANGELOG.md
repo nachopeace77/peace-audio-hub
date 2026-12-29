@@ -1,6 +1,6 @@
 # Historial de cambios · Peace Audio Hub
 
-## 1.0.1 · pendiente de compilar (Windows)
+## 1.0.1 · 29/12/2026 · compilada para Windows
 
 ### Cambiado
 - Tarjetas de la biblioteca más grandes: la captura de cada producto ocupa más espacio y se ve mucho más de su interfaz.

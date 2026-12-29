@@ -50,6 +50,14 @@ jobs:
           else
             npx electron-builder --win --x64 --publish never
           fi
+      - name: Publicar la Release (no dejarla como borrador)
+        if: ${{ inputs.publish == 'true' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false --latest --title "Peace Audio Hub $VERSION"
       - uses: actions/upload-artifact@v4
         with:
           name: PeaceAudioHub-Windows
@@ -78,6 +86,13 @@ jobs:
           else
             npx electron-builder --mac --publish never
           fi
+      - name: Publicar la Release (no dejarla como borrador)
+        if: ${{ inputs.publish == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false --latest --title "Peace Audio Hub $VERSION"
       - uses: actions/upload-artifact@v4
         with:
           name: PeaceAudioHub-macOS
