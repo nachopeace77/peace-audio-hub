@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "products": [
     {
       "id": "unity-vocal-pro",
@@ -22,6 +22,28 @@
       "assets": {
         "win": "^UnityVocalPro-Windows-Installer\\.exe$",
         "mac": "^UnityVocalPro-macOS-Installer\\.pkg$"
+      }
+    },
+    {
+      "id": "unity-blind-pro",
+      "name": "Unity Blind Pro",
+      "kind": "APLICACIÓN",
+      "type": "app",
+      "description": "Comparación a ciegas con nivel igualado",
+      "repo": "nachopeace77/unity-blind",
+      "logo": "https://raw.githubusercontent.com/nachopeace77/peace-audio-hub/main/assets/products/ubp-logo.png",
+      "screenshot": "https://raw.githubusercontent.com/nachopeace77/peace-audio-hub/main/assets/products/ubp-ui.jpg",
+      "logoHeight": 14,
+      "isNew": true,
+      "match": {
+        "names": [
+          "unity blind pro",
+          "unityblindpro"
+        ]
+      },
+      "assets": {
+        "win": "^UnityBlindPro-Windows-Installer\\.exe$",
+        "mac": "^UnityBlindPro-macOS-Installer\\.dmg$"
       }
     },
     {
