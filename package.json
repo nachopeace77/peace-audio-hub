@@ -93,7 +93,27 @@
     },
     "dmg": {
       "title": "Peace Audio Hub",
-      "artifactName": "PeaceAudioHub-macOS.dmg"
+      "artifactName": "PeaceAudioHub-macOS.dmg",
+      "background": "build/background.png",
+      "iconSize": 128,
+      "iconTextSize": 13,
+      "window": {
+        "width": 660,
+        "height": 400
+      },
+      "contents": [
+        {
+          "x": 170,
+          "y": 196,
+          "type": "file"
+        },
+        {
+          "x": 490,
+          "y": 196,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
     }
   }
 }
