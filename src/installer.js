@@ -71,7 +71,10 @@ function runInstaller(file) {
   return new Promise((resolve, reject) => {
     let child;
     if (process.platform === 'win32') {
-      const cmd = `try { $p = Start-Process -FilePath ${psQuote(file)} -Verb RunAs -Wait -PassThru; exit $p.ExitCode } catch { exit 1223 }`;
+      // El instalador pide permiso de administrador por si mismo (UAC). Se espera SOLO al instalador:
+      // -Wait tambien esperaba al programa que el instalador abre al final, y la tarjeta quedaba en "Instalando...".
+      // Sin -Verb RunAs, el programa que se abre al terminar no queda como administrador.
+      const cmd = `try { $p = Start-Process -FilePath ${psQuote(file)} -PassThru -ErrorAction Stop; $p.WaitForExit(); exit $p.ExitCode } catch { exit 1223 }`;
       child = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', cmd], { windowsHide: true });
     } else {
       child = spawn('/usr/bin/open', ['-W', file]);

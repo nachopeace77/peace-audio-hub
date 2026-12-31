@@ -1,6 +1,15 @@
 # Historial de cambios · Peace Audio Hub
 
-## 1.0.5 · pendiente de compilar (Windows y Mac)
+## 1.0.6 · 31/12/2026 · Windows
+
+### Corregido
+- Al instalar o actualizar un producto, la tarjeta se quedaba en «Instalando…» hasta cerrar el programa recién instalado: el hub esperaba también al programa que el instalador abre al terminar. Ahora espera solo al instalador.
+- El programa que el instalador abre al terminar ya no queda abierto como administrador (el instalador pide el permiso de Windows por sí mismo).
+
+### Cambiado
+- Logo de Unity Blind Pro en la biblioteca al mismo tamaño y estilo que los demás productos.
+
+## 1.0.5 · 29/12/2026 · compilada para Windows y Mac
 
 ### Cambiado
 - Etiquetas más legibles en todo el hub («ACTUALIZACIÓN DISPONIBLE», «COLECCIÓN PRIVADA», «INSTALADO», «PLUGIN · VST3 · AU», versiones, estado, historial…): letra más gruesa y un poco más grande, con los mismos colores. Las etiquetas doradas pequeñas usan el mismo dorado sin los extremos oscuros.
