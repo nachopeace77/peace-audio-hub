@@ -105,8 +105,8 @@ input, select { font-family: inherit; user-select: text; }
 .dot.busy { animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .3; } }
 
-.content { flex: 1; min-width: 0; padding: 44px 40px 30px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
-.top { display: flex; align-items: flex-end; gap: 12px; padding-right: 120px; }
+.content { flex: 1; min-width: 0; margin-top: 36px; padding: 14px 34px 30px 40px; border-top: 1px solid rgba(212, 175, 55, 0.10); display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+.top { display: flex; align-items: flex-end; gap: 12px; }
 .top-title { flex: 1; min-width: 0; }
 .top h1 { margin: 6px 0 0; font-family: Montserrat, sans-serif; font-size: 32px; font-weight: 800; letter-spacing: .5px; color: var(--text-strong); }
 .top p { margin: 4px 0 0; font-size: 14px; }
@@ -200,3 +200,11 @@ select { height: 40px; padding: 0 12px; border-radius: 10px; background: var(--p
 
 .view { display: flex; flex-direction: column; gap: 20px; }
 .selfupdate .btn-sm { width: 100%; padding: 0 8px; font-size: 11px; letter-spacing: 1px; }
+
+/* Barra de desplazamiento integrada al diseño (negro y dorado) */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.50); border-radius: 12px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(230, 196, 92, 0.60); border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-corner, ::-webkit-scrollbar-button { display: none; background: transparent; }
+.hero .lbl { white-space: nowrap; }

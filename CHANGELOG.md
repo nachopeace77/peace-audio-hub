@@ -1,5 +1,12 @@
 # Historial de cambios · Peace Audio Hub
 
+## 1.0.6 — pendiente de compilar (Windows)
+
+### Corregido
+- Los botones de minimizar, maximizar y cerrar de Windows ya no quedan encima del contenido: ahora tienen su propia franja superior negra, integrada al diseño.
+- La barra de desplazamiento blanca de Windows se sustituye por una barra fina dorada sobre fondo negro, que empieza debajo de la franja de los botones.
+- El aviso de actualización ya no parte la línea "ACTUALIZACIÓN DISPONIBLE · VERSIÓN" en dos renglones.
+
 ## 1.0.6 · 31/12/2026 · Windows
 
 ### Corregido
