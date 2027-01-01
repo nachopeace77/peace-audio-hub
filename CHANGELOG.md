@@ -1,6 +1,6 @@
 # Historial de cambios · Peace Audio Hub
 
-## 1.0.6 — pendiente de compilar (Windows)
+## 1.0.7 · 01/01/2027 · Windows (Mac pendiente)
 
 ### Corregido
 - Los botones de minimizar, maximizar y cerrar de Windows ya no quedan encima del contenido: ahora tienen su propia franja superior negra, integrada al diseño.
