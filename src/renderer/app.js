@@ -465,6 +465,7 @@ $('#btn-check-self').addEventListener('click', async () => {
   else toast('Buscando una nueva versión de Peace Audio Hub…');
 });
 $('#btn-selfupdate').addEventListener('click', () => window.hub.installSelfUpdate());
+$('#btn-selfdownload').addEventListener('click', () => window.hub.downloadSelfUpdate());
 
 window.hub.onProgress((d) => {
   state.progress[d.id] = { ...(state.progress[d.id] || {}), ...d };
@@ -473,18 +474,23 @@ window.hub.onProgress((d) => {
 
 window.hub.onSelfUpdate((d) => {
   const box = $('#selfupdate');
+  const btnInstall = $('#btn-selfupdate');
+  const btnDownload = $('#btn-selfdownload');
+  btnInstall.hidden = true;
+  btnDownload.hidden = true;
   if (d.state === 'available' || d.state === 'downloading') {
     box.hidden = false;
     $('#selfupdate-text').textContent = d.state === 'available' ? `Descargando la versión ${d.version}…` : `Descargando… ${d.percent || 0}%`;
-    $('#btn-selfupdate').hidden = true;
-  } else if (d.state === 'error') {
+  } else if (d.state === 'manual') {
     box.hidden = false;
-    $('#selfupdate-text').textContent = 'No se pudo instalar la actualización automáticamente. Descarga el instalador nuevo desde GitHub.';
-    $('#btn-selfupdate').hidden = true;
+    $('#selfupdate-text').textContent = `Ya está disponible la versión ${d.version}. Descarga el instalador e instálalo encima de la actual.`;
+    btnDownload.hidden = false;
   } else if (d.state === 'ready') {
     box.hidden = false;
     $('#selfupdate-text').textContent = `La versión ${d.version} está lista para instalarse.`;
-    $('#btn-selfupdate').hidden = false;
+    btnInstall.hidden = false;
+  } else if (d.state === 'none') {
+    box.hidden = true;
   }
 });
 

@@ -156,22 +156,40 @@ ipcMain.handle('hub:setPrefs', (_e, prefs) => {
 });
 
 // ---------------------------------------------------------------- autoactualización del hub
-autoUpdater.autoDownload = true;
+// Dónde buscar versiones nuevas del hub (así no depende de app-update.yml,
+// que la compilación de Mac no incluye).
+autoUpdater.setFeedURL({ provider: 'github', owner: 'nachopeace77', repo: 'peace-audio-hub' });
+// En Mac la app no lleva firma de Apple y no puede actualizarse sola:
+// solo se avisa y se ofrece descargar el instalador.
+const SELF_MANUAL = process.platform === 'darwin';
+const SELF_RELEASES = 'https://github.com/nachopeace77/peace-audio-hub/releases/latest';
+autoUpdater.autoDownload = !SELF_MANUAL;
 // La actualización del hub se instala solo al pulsar «Reiniciar y actualizar»:
 // así cerrar el hub nunca queda esperando a un instalador.
 autoUpdater.autoInstallOnAppQuit = false;
-autoUpdater.on('update-available', (i) => send('hub:selfUpdate', { state: 'available', version: i.version }));
+// Solo se avisa de un error si antes se encontró de verdad una versión nueva.
+let selfFound = null;
+autoUpdater.on('update-available', (i) => {
+  selfFound = i.version;
+  if (SELF_MANUAL) send('hub:selfUpdate', { state: 'manual', version: i.version });
+  else send('hub:selfUpdate', { state: 'available', version: i.version });
+});
+autoUpdater.on('update-not-available', () => { selfFound = null; send('hub:selfUpdate', { state: 'none' }); });
 autoUpdater.on('download-progress', (p) => send('hub:selfUpdate', { state: 'downloading', percent: Math.round(p.percent) }));
 autoUpdater.on('update-downloaded', (i) => {
   auth.markUpdatePending();
   send('hub:selfUpdate', { state: 'ready', version: i.version });
 });
-autoUpdater.on('error', (e) => { log('Autoactualización:', e); send('hub:selfUpdate', { state: 'error' }); });
+autoUpdater.on('error', (e) => {
+  log('Autoactualización:', e);
+  if (selfFound) send('hub:selfUpdate', { state: 'manual', version: selfFound });
+});
 
 ipcMain.handle('hub:checkSelfUpdate', async () => {
   if (!app.isPackaged) return { state: 'dev' };
-  try { await autoUpdater.checkForUpdates(); return { state: 'checking' }; } catch { return { state: 'error' }; }
+  try { await autoUpdater.checkForUpdates(); return { state: 'checking' }; } catch (e) { log('Autoactualización:', e); return { state: 'error' }; }
 });
+ipcMain.handle('hub:downloadSelfUpdate', () => openSafe(SELF_RELEASES));
 ipcMain.handle('hub:installSelfUpdate', () => {
   auth.markUpdatePending();
   autoUpdater.quitAndInstall(false, true);

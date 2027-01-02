@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('hub', {
   getPrefs: () => ipcRenderer.invoke('hub:getPrefs'),
   setPrefs: (p) => ipcRenderer.invoke('hub:setPrefs', p),
   checkSelfUpdate: () => ipcRenderer.invoke('hub:checkSelfUpdate'),
+  downloadSelfUpdate: () => ipcRenderer.invoke('hub:downloadSelfUpdate'),
   installSelfUpdate: () => ipcRenderer.invoke('hub:installSelfUpdate'),
   onProgress: (cb) => ipcRenderer.on('hub:progress', (_e, d) => cb(d)),
   onSelfUpdate: (cb) => ipcRenderer.on('hub:selfUpdate', (_e, d) => cb(d)),

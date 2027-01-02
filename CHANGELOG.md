@@ -1,5 +1,15 @@
 # Historial de cambios · Peace Audio Hub
 
+## 1.0.8 · 01/01/2027 · Windows y Mac
+
+### Corregido
+- Mac: el recuadro «NUEVA VERSIÓN DEL HUB · No se pudo instalar la actualización» aparecía aunque ya estuviera instalada la última versión. La búsqueda de versiones fallaba porque a la app de Mac le faltaba el archivo que indica dónde buscar; ahora el hub lo sabe por sí mismo.
+- Si la búsqueda de versiones falla y no se había encontrado ninguna versión nueva, ya no se muestra ningún aviso.
+
+### Cambiado
+- Mac: cuando hay una versión nueva del hub, el aviso muestra el botón DESCARGAR, que abre el instalador en GitHub (la app no lleva firma de Apple y no puede actualizarse sola).
+- Windows: la actualización automática sigue igual («Reiniciar y actualizar»).
+
 ## 1.0.7 · 01/01/2027 · Windows (Mac pendiente)
 
 ### Corregido
